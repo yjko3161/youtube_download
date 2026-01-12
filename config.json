@@ -1,0 +1,12 @@
+{
+    "downloads": [
+        {
+            "name": "Target Video",
+            "url": "https://www.youtube.com/watch?v=_L0CtBhosPI",
+            "options": {
+                "format": "best",
+                "outtmpl": "%(title)s.%(ext)s"
+            }
+        }
+    ]
+}
