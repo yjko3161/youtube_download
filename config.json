@@ -4,7 +4,8 @@
             "name": "Target Video",
             "url": "https://www.youtube.com/watch?v=_L0CtBhosPI",
             "options": {
-                "format": "best",
+                "format": "bestvideo+bestaudio/best",
+                "merge_output_format": "mp4",
                 "outtmpl": "%(title)s.%(ext)s"
             }
         }

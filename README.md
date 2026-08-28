@@ -44,6 +44,25 @@ python gui_main.py
 pause
 ```
 
+## Standalone Executable (Windows)
+
+A prebuilt single-file executable is at `dist\YouTubeDownloader.exe`.
+Copy it anywhere and double-click it. No Python and no separate ffmpeg
+install are needed - both are bundled inside.
+
+Requires Windows 10 version 1903 or newer (Qt reads `icuuc.dll` from
+the system, which older builds of Windows do not ship).
+
+### Rebuilding the executable
+
+```cmd
+setup_env.bat
+build_exe.bat
+```
+
+`build_exe.bat` installs PyInstaller, downloads `bin\ffmpeg.exe` if it is
+missing, and writes `dist\YouTubeDownloader.exe` using `YouTubeDownloader.spec`.
+
 ## Usage
 
 1. **Enter URLs**: Paste one or more YouTube Video URLs into the text area (one URL per line).

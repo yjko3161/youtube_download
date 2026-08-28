@@ -6,6 +6,24 @@ from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
                              QProgressBar, QScrollArea, QFrame, QMessageBox)
 from PyQt6.QtCore import Qt, QThread, pyqtSignal, QObject, QSettings
 
+
+def find_ffmpeg_dir():
+    """Return the folder holding a bundled ffmpeg, or None to use the system one.
+
+    When frozen by PyInstaller the binary is unpacked next to the executable,
+    so a user without ffmpeg installed can still merge video and audio.
+    """
+    if getattr(sys, 'frozen', False):
+        base = sys._MEIPASS
+    else:
+        base = os.path.dirname(os.path.abspath(__file__))
+
+    name = 'ffmpeg.exe' if os.name == 'nt' else 'ffmpeg'
+    bundled = os.path.join(base, 'bin')
+    if os.path.exists(os.path.join(bundled, name)):
+        return bundled
+    return None
+
 class DownloadWorker(QThread):
     progress_signal = pyqtSignal(float)
     status_signal = pyqtSignal(str)
@@ -134,9 +152,17 @@ class MainWindow(QWidget):
         # For simplicity, let's keep adding.
         
         common_opts = {
-            'format': 'best', # Using best to avoid ffmpeg dep by default, can be changed
+            # YouTube no longer serves a combined stream for most videos,
+            # so pick the best video and audio separately and let ffmpeg merge them.
+            'format': 'bestvideo+bestaudio/best',
+            'merge_output_format': 'mp4',
             'extractor_args': {'generic': ['impersonate']},
         }
+
+        # Prefer a bundled ffmpeg so the frozen build works without a system install.
+        ffmpeg_dir = find_ffmpeg_dir()
+        if ffmpeg_dir:
+            common_opts['ffmpeg_location'] = ffmpeg_dir
 
         for url in urls:
             progress_widget = ProgressWidget(url)

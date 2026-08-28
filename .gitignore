@@ -1,0 +1,14 @@
+venv/
+build/
+dist/
+__pycache__/
+*.pyc
+
+# ffmpeg binary fetched by build_exe.bat
+bin/
+
+# downloaded videos
+*.mp4
+*.webm
+*.part
+*.ytdl
